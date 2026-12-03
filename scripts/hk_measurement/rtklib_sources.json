@@ -1,0 +1,160 @@
+{
+  "experiments/rtklib_ledger_v2_20261112/source/src/solution.c": {
+    "upstream": "src/solution.c",
+    "sha256_git_bytes": "efffa957cb7b674ca5583f2f847ada083747d55a85fcb4b24b6f8559449e73d8",
+    "sha256_normalized": "efffa957cb7b674ca5583f2f847ada083747d55a85fcb4b24b6f8559449e73d8"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/rinex.c": {
+    "upstream": "src/rinex.c",
+    "sha256_git_bytes": "de6c39dc2ad64d0e9bee4859e8ff91504a36c14f650185e50bc2e30d60c33871",
+    "patch": "rinex_header_events.patch",
+    "sha256_normalized": "334527ba78092aeab7ae6da3249779dd0ab3dc190b44787aeaea181c6901ffb7"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/rtkpos.c": {
+    "upstream": "src/rtkpos.c",
+    "sha256_git_bytes": "6b4ec66a1f7368e1e1e641c75d65727349e92379b681c449d7fec92dac538559",
+    "sha256_normalized": "a8fa7f0e6a82f2475c75312482bb347b8332d366c485bcbaab94775e3f12d8a8",
+    "patch": "ledger_rtkpos.patch"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/postpos.c": {
+    "upstream": "src/postpos.c",
+    "sha256_git_bytes": "bc3e49d569712978b6aa1c11158753c8a01a771fdb9b5638aad8d30841c22653",
+    "sha256_normalized": "bc3e49d569712978b6aa1c11158753c8a01a771fdb9b5638aad8d30841c22653"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/rtkcmn.c": {
+    "upstream": "src/rtkcmn.c",
+    "sha256_git_bytes": "3f57e10a71e72bc44dc7453ed1b7a6706dd42d1ab8f2103686f1672c1a19195a",
+    "sha256_normalized": "3f57e10a71e72bc44dc7453ed1b7a6706dd42d1ab8f2103686f1672c1a19195a"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/sbas.c": {
+    "upstream": "src/sbas.c",
+    "sha256_git_bytes": "d8ea458b66913720c01694b90fd714edd3fdeb3b9026bff8385f96355d6c586a",
+    "sha256_normalized": "d8ea458b66913720c01694b90fd714edd3fdeb3b9026bff8385f96355d6c586a"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/lambda.c": {
+    "upstream": "src/lambda.c",
+    "sha256_git_bytes": "fbc999323612cbf3533909b2ee532957a57c0ce395751fb21006c14c9c720e16",
+    "sha256_normalized": "fbc999323612cbf3533909b2ee532957a57c0ce395751fb21006c14c9c720e16"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/preceph.c": {
+    "upstream": "src/preceph.c",
+    "sha256_git_bytes": "034e9d0127d7e06de599186b27163686dd10ead3e5853419feed3ea2da1114f7",
+    "sha256_normalized": "034e9d0127d7e06de599186b27163686dd10ead3e5853419feed3ea2da1114f7"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/pntpos.c": {
+    "upstream": "src/pntpos.c",
+    "sha256_git_bytes": "4ba8fe46e8738f93ed435e3e5b7d5459884bc5da22c0dca10d008428b08d9be9",
+    "sha256_normalized": "4ba8fe46e8738f93ed435e3e5b7d5459884bc5da22c0dca10d008428b08d9be9"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/geoid.c": {
+    "upstream": "src/geoid.c",
+    "sha256_git_bytes": "ff0edb49b28b532296a092c4c0be704c9a80cff2b969618575e026e272629f24",
+    "sha256_normalized": "ff0edb49b28b532296a092c4c0be704c9a80cff2b969618575e026e272629f24"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/ephemeris.c": {
+    "upstream": "src/ephemeris.c",
+    "sha256_git_bytes": "d1f50cfa0a7935844726d389c33b9c6a9270904cfaa5a7967a73e1d628eefa59",
+    "sha256_normalized": "d1f50cfa0a7935844726d389c33b9c6a9270904cfaa5a7967a73e1d628eefa59"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/options.c": {
+    "upstream": "src/options.c",
+    "sha256_git_bytes": "cc3e58f101c814e5c4d6cd3e78811b5035361bd6d0659a3012cd655ab7ca3178",
+    "sha256_normalized": "cc3e58f101c814e5c4d6cd3e78811b5035361bd6d0659a3012cd655ab7ca3178"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/ppp.c": {
+    "upstream": "src/ppp.c",
+    "sha256_git_bytes": "1be8d7328f75e7ceb7debf880bd4b259dd18a9721afd87295cd4657e01179b8d",
+    "sha256_normalized": "1be8d7328f75e7ceb7debf880bd4b259dd18a9721afd87295cd4657e01179b8d"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/ppp_ar.c": {
+    "upstream": "src/ppp_ar.c",
+    "sha256_git_bytes": "3f51766e7dead974a997d824166a5219049fdd9a47f4443d133bf69648113daf",
+    "sha256_normalized": "3f51766e7dead974a997d824166a5219049fdd9a47f4443d133bf69648113daf"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/rtcm.c": {
+    "upstream": "src/rtcm.c",
+    "sha256_git_bytes": "56182b4bb191bb82e64eea156e625c864007cb8753dfe14a7a5ef36192d85e80",
+    "sha256_normalized": "56182b4bb191bb82e64eea156e625c864007cb8753dfe14a7a5ef36192d85e80"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/rtcm2.c": {
+    "upstream": "src/rtcm2.c",
+    "sha256_git_bytes": "aee7f13891ffcbe336e786d61fa04a122f69f9e88328689492413e0306903a5b",
+    "sha256_normalized": "aee7f13891ffcbe336e786d61fa04a122f69f9e88328689492413e0306903a5b"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/rtcm3.c": {
+    "upstream": "src/rtcm3.c",
+    "sha256_git_bytes": "44d1f8020b13d804a0e4fba30204bd987564c78df9d8417533f99ccff96a63e7",
+    "sha256_normalized": "44d1f8020b13d804a0e4fba30204bd987564c78df9d8417533f99ccff96a63e7"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/rtcm3e.c": {
+    "upstream": "src/rtcm3e.c",
+    "sha256_git_bytes": "196364243b58439b0035067a254cf71125b898ea4243ac4ed7bb4f45fe3ff715",
+    "sha256_normalized": "196364243b58439b0035067a254cf71125b898ea4243ac4ed7bb4f45fe3ff715"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/ionex.c": {
+    "upstream": "src/ionex.c",
+    "sha256_git_bytes": "bf6f6a3cbb3ff546c4e590cc6650b424a5236cd5cbdbcacb6e0ae5f7a4b89fa5",
+    "sha256_normalized": "bf6f6a3cbb3ff546c4e590cc6650b424a5236cd5cbdbcacb6e0ae5f7a4b89fa5"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/tides.c": {
+    "upstream": "src/tides.c",
+    "sha256_git_bytes": "35e5c6120a534e83ac30ffa6eb631f079b80d21be6a166d426f3794589657bbf",
+    "sha256_normalized": "35e5c6120a534e83ac30ffa6eb631f079b80d21be6a166d426f3794589657bbf"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/src/rtklib.h": {
+    "upstream": "src/rtklib.h",
+    "sha256_git_bytes": "c00abb9eee5b89de376ab3a971555459b4efbf92410b8efb0141d168ae94160d",
+    "sha256_normalized": "c00abb9eee5b89de376ab3a971555459b4efbf92410b8efb0141d168ae94160d"
+  },
+  "experiments/rtklib_ledger_v2_20261112/source/rnx2rtkp.c": {
+    "upstream": "app/consapp/rnx2rtkp/rnx2rtkp.c",
+    "sha256_git_bytes": "a85d2591c35dc0c129061a11a504386c925eadf46809d848d318a070eae8b634",
+    "sha256_normalized": "a85d2591c35dc0c129061a11a504386c925eadf46809d848d318a070eae8b634"
+  },
+  "software/rtklib/src/rtkpos.c": {
+    "upstream": "src/rtkpos.c",
+    "sha256_git_bytes": "6b4ec66a1f7368e1e1e641c75d65727349e92379b681c449d7fec92dac538559",
+    "sha256_normalized": "6b4ec66a1f7368e1e1e641c75d65727349e92379b681c449d7fec92dac538559"
+  },
+  "software/rtklib/src/geoid.c": {
+    "upstream": "src/geoid.c",
+    "sha256_git_bytes": "ff0edb49b28b532296a092c4c0be704c9a80cff2b969618575e026e272629f24",
+    "sha256_normalized": "ff0edb49b28b532296a092c4c0be704c9a80cff2b969618575e026e272629f24"
+  },
+  "software/rtklib/src/rtkcmn.c": {
+    "upstream": "src/rtkcmn.c",
+    "sha256_git_bytes": "3f57e10a71e72bc44dc7453ed1b7a6706dd42d1ab8f2103686f1672c1a19195a",
+    "sha256_normalized": "3f57e10a71e72bc44dc7453ed1b7a6706dd42d1ab8f2103686f1672c1a19195a"
+  },
+  "software/rtklib/src/rinex.c": {
+    "upstream": "src/rinex.c",
+    "sha256_git_bytes": "de6c39dc2ad64d0e9bee4859e8ff91504a36c14f650185e50bc2e30d60c33871",
+    "patch": "rinex_header_events.patch",
+    "sha256_normalized": "334527ba78092aeab7ae6da3249779dd0ab3dc190b44787aeaea181c6901ffb7"
+  },
+  "software/rtklib/src/ephemeris.c": {
+    "upstream": "src/ephemeris.c",
+    "sha256_git_bytes": "d1f50cfa0a7935844726d389c33b9c6a9270904cfaa5a7967a73e1d628eefa59",
+    "sha256_normalized": "d1f50cfa0a7935844726d389c33b9c6a9270904cfaa5a7967a73e1d628eefa59"
+  },
+  "software/rtklib/src/preceph.c": {
+    "upstream": "src/preceph.c",
+    "sha256_git_bytes": "034e9d0127d7e06de599186b27163686dd10ead3e5853419feed3ea2da1114f7",
+    "sha256_normalized": "034e9d0127d7e06de599186b27163686dd10ead3e5853419feed3ea2da1114f7"
+  },
+  "software/rtklib/src/sbas.c": {
+    "upstream": "src/sbas.c",
+    "sha256_git_bytes": "d8ea458b66913720c01694b90fd714edd3fdeb3b9026bff8385f96355d6c586a",
+    "sha256_normalized": "d8ea458b66913720c01694b90fd714edd3fdeb3b9026bff8385f96355d6c586a"
+  },
+  "software/rtklib/src/ionex.c": {
+    "upstream": "src/ionex.c",
+    "sha256_git_bytes": "bf6f6a3cbb3ff546c4e590cc6650b424a5236cd5cbdbcacb6e0ae5f7a4b89fa5",
+    "sha256_normalized": "bf6f6a3cbb3ff546c4e590cc6650b424a5236cd5cbdbcacb6e0ae5f7a4b89fa5"
+  },
+  "software/rtklib/src/rtklib.h": {
+    "upstream": "src/rtklib.h",
+    "sha256_git_bytes": "c00abb9eee5b89de376ab3a971555459b4efbf92410b8efb0141d168ae94160d",
+    "sha256_normalized": "c00abb9eee5b89de376ab3a971555459b4efbf92410b8efb0141d168ae94160d"
+  }
+}

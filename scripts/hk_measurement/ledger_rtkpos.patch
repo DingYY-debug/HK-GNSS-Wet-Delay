@@ -1,0 +1,278 @@
+--- a/rtkpos.c
++++ b/rtkpos.c
+@@ -832,6 +832,7 @@
+         udbias(rtk,tt,obs,sat,iu,ir,ns,nav);
+     }
+ }
++#include "ledger_v2.h"
+ /* UD (undifferenced) phase/code residual for satellite ----------------------*/
+ static void zdres_sat(int base, double r, const obsd_t *obs, const nav_t *nav,
+                       const double *azel, const double *dant,
+@@ -881,10 +882,11 @@
+                  int index, double *y, double *e, double *azel, double *freq)
+ {
+     double r,rr_[3],pos[3],dant[NFREQ]={0},disp[3];
+-    double zhd,zazel[]={0.0,90.0*D2R};
++    double zhd,zazel[]={0.0,90.0*D2R},ld_geom=0,ld_clock=0,ld_dry=0;
+     int i,nf=NF(opt);
+     
+     trace(3,"zdres   : n=%d\n",n);
++    if(ld_open())memset(ld_ids[base],0,sizeof(ld_ids[base]));
+     
+     for (i=0;i<n*nf*2;i++) y[i]=0.0;
+     
+@@ -902,18 +904,18 @@
+     
+     for (i=0;i<n;i++) {
+         /* compute geometric-range and azimuth/elevation angle */
+-        if ((r=geodist(rs+i*6,rr_,e+i*3))<=0.0) continue;
+-        if (satazel(pos,e+i*3,azel+i*2)<opt->elmin) continue;
++        if ((r=geodist(rs+i*6,rr_,e+i*3))<=0.0) {ld_reject(obs[i].time,base,obs[i].sat,-1,0,"invalid_geometry");continue;} ld_geom=r;
++        if (satazel(pos,e+i*3,azel+i*2)<opt->elmin) {ld_reject(obs[i].time,base,obs[i].sat,-1,0,"elevation_mask");continue;}
+         
+         /* excluded satellite? */
+-        if (satexclude(obs[i].sat,var[i],svh[i],opt)) continue;
++        if (satexclude(obs[i].sat,var[i],svh[i],opt)) {ld_reject(obs[i].time,base,obs[i].sat,-1,0,"health_variance_or_exclusion");continue;}
+         
+         /* satellite clock-bias */
+-        r+=-CLIGHT*dts[i*2];
++        ld_clock=-CLIGHT*dts[i*2]; r+=-CLIGHT*dts[i*2];
+         
+         /* troposphere delay model (hydrostatic) */
+         zhd=tropmodel(obs[0].time,pos,zazel,0.0);
+-        r+=tropmapf(obs[i].time,pos,azel+i*2,NULL)*zhd;
++        ld_dry=tropmapf(obs[i].time,pos,azel+i*2,NULL)*zhd; r+=tropmapf(obs[i].time,pos,azel+i*2,NULL)*zhd;
+         
+         /* receiver antenna phase center correction */
+         antmodel(opt->pcvr+index,opt->antdel[index],azel+i*2,opt->posopt[1],
+@@ -921,6 +923,7 @@
+         
+         /* UD phase/code residual for satellite */
+         zdres_sat(base,r,obs+i,nav,azel+i*2,dant,opt,y+i*nf*2,freq+i*nf);
++        ld_undiff(base,obs+i,opt,freq+i*nf,y+i*nf*2,ld_geom,ld_clock,ld_dry,dant,azel+i*2,e+i*3,rr_,rr);
+     }
+     trace(4,"rr_=%.3f %.3f %.3f\n",rr_[0],rr_[1],rr_[2]);
+     trace(4,"pos=%.9f %.9f %.3f\n",pos[0]*R2D,pos[1]*R2D,pos[2]);
+@@ -1046,10 +1049,11 @@
+ {
+     prcopt_t *opt=&rtk->opt;
+     double bl,dr[3],posu[3],posr[3],didxi=0.0,didxj=0.0,*im;
+-    double *tropr,*tropu,*dtdxr,*dtdxu,*Ri,*Rj,freqi,freqj,*Hi=NULL;
++    double *tropr,*tropu,*dtdxr,*dtdxu,*Ri,*Rj,freqi,freqj,*Hi=NULL,ld_raw=0,ld_ion=0,ld_wet=0,ld_amb=0;
+     int i,j,k,m,f,nv=0,nb[NFREQ*4*2+2]={0},b=0,sysi,sysj,nf=NF(opt);
+     
+     trace(3,"ddres   : dt=%.1f nx=%d ns=%d\n",dt,rtk->nx,ns);
++    if(ld_open())ld_seq++;
+     
+     bl=baseline(x,rtk->rb,dr);
+     ecef2pos(x,posu); ecef2pos(rtk->rb,posr);
+@@ -1078,7 +1082,7 @@
+         for (i=-1,j=0;j<ns;j++) {
+             sysi=rtk->ssat[sat[j]-1].sys;
+             if (!test_sys(sysi,m)) continue;
+-            if (!validobs(iu[j],ir[j],f,nf,y)) continue;
++            if (!validobs(iu[j],ir[j],f,nf,y)) {ld_reject(rtk->sol.time,-1,sat[j],f<nf?0:1,f%nf+1,"no_common_or_required_phase");continue;}
+             if (i<0||azel[1+iu[j]*2]>=azel[1+iu[i]*2]) i=j;
+         }
+         if (i<0) continue;
+@@ -1091,7 +1095,7 @@
+             freqi=freq[f%nf+iu[i]*nf];
+             freqj=freq[f%nf+iu[j]*nf];
+             if (!test_sys(sysj,m)) continue;
+-            if (!validobs(iu[j],ir[j],f,nf,y)) continue;
++            if (!validobs(iu[j],ir[j],f,nf,y)) {ld_reject(rtk->sol.time,-1,sat[j],f<nf?0:1,f%nf+1,"no_common_or_required_phase");continue;}
+             
+             if (H) {
+                 Hi=H+nv*rtk->nx;
+@@ -1101,7 +1105,7 @@
+             v[nv]=(y[f+iu[i]*nf*2]-y[f+ir[i]*nf*2])-
+                   (y[f+iu[j]*nf*2]-y[f+ir[j]*nf*2]);
+             
+-            /* partial derivatives by rover position */
++            ld_raw=v[nv];ld_ion=ld_wet=ld_amb=0; /* partial derivatives by rover position */
+             if (H) {
+                 for (k=0;k<3;k++) {
+                     Hi[k]=-e[k+iu[i]*3]+e[k+iu[j]*3];
+@@ -1111,7 +1115,7 @@
+             if (opt->ionoopt==IONOOPT_EST) {
+                 didxi=(f<nf?-1.0:1.0)*im[i]*SQR(FREQ1/freqi);
+                 didxj=(f<nf?-1.0:1.0)*im[j]*SQR(FREQ1/freqj);
+-                v[nv]-=didxi*x[II(sat[i],opt)]-didxj*x[II(sat[j],opt)];
++                ld_ion=didxi*x[II(sat[i],opt)]-didxj*x[II(sat[j],opt)]; v[nv]-=didxi*x[II(sat[i],opt)]-didxj*x[II(sat[j],opt)];
+                 if (H) {
+                     Hi[II(sat[i],opt)]= didxi;
+                     Hi[II(sat[j],opt)]=-didxj;
+@@ -1119,7 +1123,7 @@
+             }
+             /* DD tropospheric delay term */
+             if (opt->tropopt==TROPOPT_EST||opt->tropopt==TROPOPT_ESTG) {
+-                v[nv]-=(tropu[i]-tropu[j])-(tropr[i]-tropr[j]);
++                ld_wet=(tropu[i]-tropu[j])-(tropr[i]-tropr[j]); v[nv]-=(tropu[i]-tropu[j])-(tropr[i]-tropr[j]);
+                 for (k=0;k<(opt->tropopt<TROPOPT_ESTG?1:3);k++) {
+                     if (!H) continue;
+                     Hi[IT(0,opt)+k]= (dtdxu[k+i*3]-dtdxu[k+j*3]);
+@@ -1129,6 +1133,7 @@
+             /* DD phase-bias term */
+             if (f<nf) {
+                 if (opt->ionoopt!=IONOOPT_IFLC) {
++                    ld_amb=CLIGHT/freqi*x[IB(sat[i],f,opt)]-CLIGHT/freqj*x[IB(sat[j],f,opt)];
+                     v[nv]-=CLIGHT/freqi*x[IB(sat[i],f,opt)]-
+                            CLIGHT/freqj*x[IB(sat[j],f,opt)];
+                     if (H) {
+@@ -1147,7 +1152,7 @@
+             if (f<nf) rtk->ssat[sat[j]-1].resc[f   ]=v[nv];
+             else      rtk->ssat[sat[j]-1].resp[f-nf]=v[nv];
+             
+-            /* test innovation */
++            ld_pair(nv,!(opt->maxinno>0.0&&fabs(v[nv])>opt->maxinno),sat[i],sat[j],f,nf,ld_raw,ld_ion,ld_wet,ld_amb,v[nv]); /* test innovation */
+             if (opt->maxinno>0.0&&fabs(v[nv])>opt->maxinno) {
+                 if (f<nf) {
+                     rtk->ssat[sat[i]-1].rejc[f]++;
+@@ -1187,6 +1192,7 @@
+     
+     /* DD measurement error covariance */
+     ddcov(nb,b,Ri,Rj,nv,R);
++    ld_matrices(rtk,dt,bl,nv,x,v,H,R);
+     
+     free(Ri); free(Rj); free(im);
+     free(tropu); free(tropr); free(dtdxu); free(dtdxr);
+@@ -1457,6 +1463,59 @@
+     return stat;
+ }
+ /* relative positioning ------------------------------------------------------*/
++
++/* Opt-in observational audit. Does not modify estimator data or flags.
++ * R is the measurement covariance, NOT the post-fit residual covariance.
++ * Rows are measurements retained by ddres; rejected innovations are absent.
++ * Epoch status records distinguish candidate post-fit residuals from solutions.
++ */
++static FILE *audit_fp=NULL;
++static int audit_init=0;
++static unsigned long audit_call=0;
++static void audit_close(void) { if (audit_fp) fclose(audit_fp); }
++static int audit_open(void)
++{
++    const char *path;
++    if (!audit_init) {
++        audit_init=1;
++        if ((path=getenv("RTKLIB_DD_AUDIT"))&&*path) {
++            audit_fp=fopen(path,"w");
++            if (!audit_fp) { fprintf(stderr,"DD audit open failed\n"); exit(2); }
++            atexit(audit_close);
++            fprintf(audit_fp,"record,gpst,call,stage,iteration,row,ref,target,kind,slot,residual_m,R_diag_m2,ref_az_deg,ref_el_deg,target_az_deg,target_el_deg,epoch_status\n");
++        }
++    }
++    return audit_fp!=NULL;
++}
++static void audit_dd(gtime_t time,const char *stage,int iteration,
++                     const double *v,const double *R,const int *flags,int nv,
++                     const int *sat,const int *iu,int ns,const double *azel)
++{
++    int k,j,a,b,type,slot,ia,ib;
++    char ts[64],sa[16],sb[16];
++    if (!audit_open()) return;
++    time2str(time,ts,3); audit_call++;
++    for (k=0;k<nv;k++) {
++        a=(flags[k]>>16)&255; b=(flags[k]>>8)&255;
++        type=(flags[k]>>4)&15; slot=flags[k]&15;
++        ia=ib=-1;
++        for (j=0;j<ns;j++) { if(sat[j]==a) ia=iu[j]; if(sat[j]==b) ib=iu[j]; }
++        satno2id(a,sa); satno2id(b,sb);
++        fprintf(audit_fp,"DD,%s,%lu,%s,%d,%d,%s,%s,%s,%d,%.17g,%.17g,%.12g,%.12g,%.12g,%.12g,\n",
++          ts,audit_call,stage,iteration,k,sa,sb,type==0?"phase":type==1?"code":"constraint",slot+1,
++          v[k],R[k+k*nv],ia<0?0:azel[2*ia]*R2D,ia<0?0:azel[2*ia+1]*R2D,
++          ib<0?0:azel[2*ib]*R2D,ib<0?0:azel[2*ib+1]*R2D);
++    }
++}
++static void audit_epoch(gtime_t time,int status)
++{
++    char ts[64];
++    if(!audit_open()) return;
++    time2str(time,ts,3);
++    fprintf(audit_fp,"EPOCH,%s,,final,,,,,,,,,,,,,%d\n",ts,status);
++    fflush(audit_fp);
++}
++
+ static int relpos(rtk_t *rtk, const obsd_t *obs, int nu, int nr,
+                   const nav_t *nav)
+ {
+@@ -1483,7 +1542,7 @@
+     /* satellite positions/clocks */
+     satposs(time,obs,n,nav,opt->sateph,rs,dts,var,svh);
+     
+-    /* UD (undifferenced) residuals for base station */
++    ld_stage="base_undiff";ld_iteration=-1; /* UD (undifferenced) residuals for base station */
+     if (!zdres(1,obs+nu,nr,rs+nu*6,dts+nu*2,var+nu,svh+nu,nav,rtk->rb,opt,1,
+                y+nu*nf*2,e+nu*3,azel+nu*2,freq+nu*nf)) {
+         errmsg(rtk,"initial base station position error\n");
+@@ -1519,19 +1578,20 @@
+     niter=opt->niter+(opt->mode==PMODE_MOVEB&&opt->baseline[0]>0.0?2:0);
+     
+     for (i=0;i<niter;i++) {
+-        /* UD (undifferenced) residuals for rover */
++        ld_stage="prefit";ld_iteration=i; /* UD (undifferenced) residuals for rover */
+         if (!zdres(0,obs,nu,rs,dts,var,svh,nav,xp,opt,0,y,e,azel,freq)) {
+             errmsg(rtk,"rover initial position error\n");
+             stat=SOLQ_NONE;
+             break;
+         }
+-        /* DD (double-differenced) residuals and partial derivatives */
++        ld_stage="prefit";ld_iteration=i; /* DD (double-differenced) residuals and partial derivatives */
+         if ((nv=ddres(rtk,nav,dt,xp,Pp,sat,y,e,azel,freq,iu,ir,ns,v,H,R,
+                       vflg))<1) {
+             errmsg(rtk,"no double-differenced residual\n");
+             stat=SOLQ_NONE;
+             break;
+         }
++        audit_dd(time,"prefit",i,v,R,vflg,nv,sat,iu,ns,azel);
+         /* Kalman filter measurement update */
+         matcpy(Pp,rtk->P,rtk->nx,rtk->nx);
+         if ((info=filter(xp,Pp,H,v,R,rtk->nx,nv))) {
+@@ -1541,12 +1601,14 @@
+         }
+         trace(4,"x(%d)=",i+1); tracemat(4,xp,1,NR(opt),13,4);
+     }
++    ld_stage="float_postfit";ld_iteration=-1;
+     if (stat!=SOLQ_NONE&&zdres(0,obs,nu,rs,dts,var,svh,nav,xp,opt,0,y,e,azel,
+                                freq)) {
+         
+-        /* post-fit residuals for float solution */
++        ld_stage="float_postfit";ld_iteration=-1; /* post-fit residuals for float solution */
+         nv=ddres(rtk,nav,dt,xp,Pp,sat,y,e,azel,freq,iu,ir,ns,v,NULL,R,vflg);
+         
++        audit_dd(time,"float_postfit",-1,v,R,vflg,nv,sat,iu,ns,azel);
+         /* validation of float solution */
+         if (valpos(rtk,v,R,vflg,nv,4.0)) {
+             
+@@ -1570,12 +1632,14 @@
+     /* resolve integer ambiguity by LAMBDA */
+     if (stat!=SOLQ_NONE&&resamb_LAMBDA(rtk,bias,xa)>1) {
+         
++        ld_stage="fixed_postfit";ld_iteration=-1;
+         if (zdres(0,obs,nu,rs,dts,var,svh,nav,xa,opt,0,y,e,azel,freq)) {
+             
+-            /* post-fit reisiduals for fixed solution */
++            ld_stage="fixed_postfit";ld_iteration=-1; /* post-fit reisiduals for fixed solution */
+             nv=ddres(rtk,nav,dt,xa,NULL,sat,y,e,azel,freq,iu,ir,ns,v,NULL,R,
+                      vflg);
+             
++            audit_dd(time,"fixed_postfit",-1,v,R,vflg,nv,sat,iu,ns,azel);
+             /* validation of fixed solution */
+             if (valpos(rtk,v,R,vflg,nv,4.0)) {
+                 
+@@ -1645,6 +1709,7 @@
+     free(rs); free(dts); free(var); free(y); free(e); free(azel); free(freq);
+     free(xp); free(Pp);  free(xa);  free(v); free(H); free(R); free(bias);
+     
++    audit_epoch(time,stat);
+     if (stat!=SOLQ_NONE) rtk->sol.stat=stat;
+     
+     return stat!=SOLQ_NONE;
+@@ -1778,6 +1843,7 @@
+     
+     /* rover position by single point positioning */
+     if (!pntpos(obs,nu,nav,&rtk->opt,&rtk->sol,NULL,rtk->ssat,msg)) {
++        ld_spp_event(obs[0].time,opt->dynamics,nu,nr,msg);
+         errmsg(rtk,"point pos error (%s)\n",msg);
+         
+         if (!rtk->opt.dynamics) {

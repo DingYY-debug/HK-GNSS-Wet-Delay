@@ -1,0 +1,9 @@
+# Direct dependencies observed in the Windows measurement workflow, Python 3.14 x64.
+# ecCodes is installed in a separate weather environment.
+numpy==2.4.4
+pandas==3.0.3
+scipy==1.18.1
+EMD-signal==1.10.0
+requests==2.33.1
+Pillow==12.2.0
+markdown-it-py==4.2.0

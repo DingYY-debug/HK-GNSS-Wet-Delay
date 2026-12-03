@@ -1,0 +1,30 @@
+{
+  "nodes": [
+    {
+      "hour": 0,
+      "stock_max_m": 4.5227128087077517e-07,
+      "closure_max_m": 2.2426505097428162e-14,
+      "wrf_sha256": "b91eeb825f1b506fd2947d1ec15a933ed56c5a0e9cc8103f724886e1a9869765"
+    },
+    {
+      "hour": 1,
+      "stock_max_m": 4.590360527245707e-07,
+      "closure_max_m": 2.398081733190338e-14,
+      "wrf_sha256": "b059e73bb6cdadf410947949b683d9f361b61a386b932a0826667ee22055c698"
+    },
+    {
+      "hour": 2,
+      "stock_max_m": 3.83120241309598e-07,
+      "closure_max_m": 2.375877272697835e-14,
+      "wrf_sha256": "96afced4c70991fe96bdb2e13a78a6bc439f6b0402316c2a868c03741efb9eb5"
+    },
+    {
+      "hour": 3,
+      "stock_max_m": 2.431404491076705e-07,
+      "closure_max_m": 2.353672812205332e-14,
+      "wrf_sha256": "76666e64e9ab3d4c0520c3ee561da6d97d2c0c828dd5072339ec9d43bf0b50d4"
+    }
+  ],
+  "links": 7001,
+  "application_max_m": 5.395683899678261e-14
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "event": "2025-08-05 Hong Kong black rainstorm 05:50–17:05 HKT; independent of 2025-08-13/14/15 development",
+  "weather_source": "https://www.hko.gov.hk/en/wxinfo/pastwx/mws2025/mws202508.htm",
+  "window_hkt": "[08:00,11:00), cold start, original 30 s samples",
+  "gpst_seconds": {
+    "start": 30,
+    "end": 10800,
+    "step": 30
+  },
+  "ordered_base_rover": [
+    [
+      "HKCL",
+      "HKNP"
+    ],
+    [
+      "HKSS",
+      "HKWS"
+    ]
+  ],
+  "solver": "hk_wrf_wet_control_20250814 GPS L1 forward kinematic RTK, original kernel hydrostatic Saas / tropmapf for both members, relative model baseline has no explicit wet term; A is project conventional replay, website production configuration unverified",
+  "A": "original calibrated antenna, broadcast ionosphere, no post-solution screening",
+  "B": "same as A, add positive native WRF-DNS SWD to modeled range before DD, both endpoints, no extra hydrostatic or bending term",
+  "C": "A with causal publication gate",
+  "D": "B with identical causal publication gate",
+  "forecast": "GFS 20250804T12Z f000..015 archived operational boundary fields; same WRF 4.2.2 grid, physics and DNS as 14 Aug, native valid times 00..03 UTC; historical reforecast",
+  "gate": {
+    "only_Q": 1,
+    "min_ns": 6,
+    "min_ratio": 3,
+    "consecutive_epochs": 5,
+    "max_consecutive_step_3D_m": 0.1,
+    "details": "Start count at 1 on first eligible or after a jump; ineligible/missing resets to 0. Require contiguous 30s samples. No stale carry, truth coordinates, residual smoothing or future samples. Equal logic across baselines and members."
+  },
+  "scoring": {
+    "reference": "published SatRef XYZ station reference points, also compare disjoint 2025-07-30/31 dual-frequency daily static solutions as sensitivity check",
+    "denominator": 360,
+    "axes": "ENU in millimetres versus reference, median/MAD/P95 absolute, RMS",
+    "gross": "diagnostic |U|>500 mm, not an operational tolerance",
+    "continuity": "longest contiguous no-release run at 30s, first release, publishable fraction; wet A/B at shared raw times; C/D at shared released times; publish/no-publish changes separately",
+    "claim": "one held-out event and two edges, no threshold tuning on test; do not select a winner by published-only RMS; no measured service latency"
+  }
+}

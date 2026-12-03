@@ -1,0 +1,24 @@
+{
+  "timing": {
+    "original": [
+      0.0,
+      30.0,
+      60.0,
+      90.0,
+      120.0,
+      150.0
+    ],
+    "fixed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "days": 27,
+  "matching_epochs": 77760,
+  "matching_sat_rows": 765403,
+  "header_events": 94
+}

@@ -1,0 +1,11 @@
+{
+  "mhm_float.txt": "c1bc9611c51ef5bb74d63d427c7f90609047dabf13f258bb68e1a6a7d679ba3e",
+  "mhm_fixed.txt": "431c16ae0dfd4f2c829888ff4497ebe4a099735d5f72ea0fddb1af22f06da911",
+  "ort_float.bin": "30c74c252efe234cc0a4580b3ee1217874616aa8eb072b7a076660cfbb2d0b23",
+  "ort_fixed.bin": "c439d904716f7934561b5c8fd1ef533a2be3122fe9f51b5c1458a7fb9da3fa25",
+  "geometry.bin": "614783ea8a5be9bc51ceaba7061472815030b16f03a43caaa1471b400f59a75e",
+  "observer.exe": "068b1077190781f16bd58c59798b5cd505e2372af689c3641a51d504c93040b8",
+  "ort_solver.exe": "ba2da5a91768e597ab44779c386f1bae90f4ba1f5077b07dd3ce1c2a68f11d27",
+  "label_counts.csv": "143982aede70db6aa60d92935553386f264122a8c29ab8f621cebda11ee261c8",
+  "position_scores.csv": "9806115cab596cc3e2c96c5c81a72d5e78da1388ea42a5d724d2d802d1ebbad7"
+}

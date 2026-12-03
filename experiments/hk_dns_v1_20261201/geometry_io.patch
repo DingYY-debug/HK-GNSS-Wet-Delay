@@ -1,0 +1,92 @@
+--- DNS-v1.0/main.f90
++++ observation-geometry/main.f90
+@@ -466,6 +466,7 @@
+ 
+ 
+ !igs
++real,allocatable :: linkrange(:)
+ integer:: nstat
+ character(len = 4),allocatable,dimension(:)::igsstr4
+ real,allocatable,dimension(:)::igsloni
+@@ -2417,7 +2418,9 @@
+ else
+  stop 'azimuth selection impossible'
+ endif
+-count=nstat*edim*adim
++open(471,file='links.txt',status='old',action='read')
++read(471,*) count
++allocate(linkrange(count))
+ 
+ print*, 'elevation number:', edim
+ print*, 'azimuth number:', adim
+@@ -2442,39 +2445,16 @@
+ allocate(Svektor_hoic  (count))
+ allocate(Svektor_tec1 (count)) 
+ allocate(Svektor_tec2 (count))
+-count=0
+-do i=1,nstat
+-   hasl=igshasl(i)
+-   loni=igsloni(i) 
+-   lati=igslati(i)
+-   j=0
+-   do k=1,adim
+-      do r=1,edim
+-         count=count+1
+-         j=j+1
+-         ele=elevector(r)
+-         azi=azivector(k)
+-         Svektor_loni(count)= loni 
+-         Svektor_lati(count)= lati           
+-         Svektor_hasl(count)= hasl    
+-         if(leo)then
+-         Svektor_hasl(count)= hleo
+-         endif 
+-         Svektor_ele (count) = ele*pi/180.
+-         Svektor_azi (count) = azi*pi/180.
+-         Svektor_obs (count) =0.
+-         Svektor_std (count) =0.
+-         Svektor_swd (count) =0.
+-         Svektor_shd (count) =0.
+-         Svektor_pmfh(count) =0.
+-         Svektor_pmfw(count) =0.
+-         Svektor_hoic(count) =0.
+-         Svektor_tec1(count) =0.
+-         Svektor_tec2(count) =0.
+-       enddo
+-   enddo
+-   !end elevation/azimuth
+-enddo
++do r=1,count
++   read(471,*) i,azi,ele,linkrange(r)
++   if(i<1.or.i>nstat) error stop 'invalid receiver'
++   Svektor_loni(r)=igsloni(i)
++   Svektor_lati(r)=igslati(i)
++   Svektor_hasl(r)=igshasl(i)
++   Svektor_ele(r)=ele
++   Svektor_azi(r)=azi
++enddo
++close(471)
+ !stop
+ 
+ 
+@@ -2555,6 +2535,7 @@
+    endif
+    !leo or groundbased
+    
++   if(linkrange(r)>0.) xs(n)=linkrange(r)
+    slantMM=0.
+    slantEC=0.
+    slant_D=0.
+@@ -2741,6 +2722,12 @@
+ !print*, 'pmfs/sec   :', real(count)/(finish0-start0)
+ 
+ 
++open(472,file='links.out',action='write',status='replace')
++do r=1,count
++   write(472,'(3(ES24.16,1X))') Svektor_std(r),Svektor_pmfh(r),Svektor_pmfw(r)
++enddo
++close(472)
++stop
+ tdim=edim*adim
+ allocate(re_vector(tdim))
+ allocate(el_vector(tdim))

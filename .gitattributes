@@ -1,0 +1,47 @@
+* text=auto eol=lf
+*.md text
+*.txt text
+*.json text
+*.jsonl text
+*.csv text
+*.toml text
+*.yml text
+*.yaml text
+*.py text
+# Preserve the checked-in RTKLIB license bytes. The upstream Git blob is LF;
+# the Windows checkout used for provenance is CRLF and has its own recorded hash.
+RTKLIB/LICENSE.txt -text
+*.sh text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.zip binary
+*.7z binary
+*.rar binary
+*.grb binary
+*.grib binary
+*.grib2 binary
+*.nc binary
+
+
+# Frozen correction files are identified by the runtime SHA-256 of their on-disk bytes.
+experiments/hk_ifs_4b/R3F.txt -text
+experiments/hk_joint_position_20261126/mhm_rebuild/mhm.txt -text
+experiments/hk_joint_position_20261126/fixed_posterior_orts/mhm_*.txt -text
+experiments/hk_joint_position_20261126/sidereal_wet_audit/sidereal.bin binary
+scripts/hk_measurement/ledger_rtkpos.patch -text
+experiments/hk_joint_position_20261126/fixed_posterior_orts/position_scores.csv -text
+# Preserve the bytes used in published reproduction receipts.
+docs/paper_reproduction/reference_inputs.csv -text whitespace=trailing-space,cr-at-eol
+docs/paper_reproduction/rerun_scores.csv -text whitespace=trailing-space,cr-at-eol
+docs/paper_reproduction/comparison.csv -text whitespace=trailing-space,cr-at-eol
+docs/paper_reproduction/label_counts.csv -text whitespace=trailing-space,cr-at-eol
+
+# Preserve original bytes used by the frozen rain protocol and SHA-256 manifests.
+experiments/hk_stable_rain_validation_20250805/** -text
+experiments/hk_reference_wet_replication_20250729/** -text
+experiments/hk_stable_workflow_v1_20261202/** -text
+experiments/hk_rinex_epoch_fix_20261202/scores.csv -text

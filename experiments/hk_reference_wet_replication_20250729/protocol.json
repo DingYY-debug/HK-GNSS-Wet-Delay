@@ -1,0 +1,25 @@
+{
+  "event": "2025-07-29",
+  "warning_hkt": "amber 08:05, red 08:40, black 09:10-11:05",
+  "window": "08:00-11:00 HKT same 360 scheduled GPST epochs as the August holdout",
+  "source": "https://www.hko.gov.hk/en/wxinfo/pastwx/mws2025/mws202507.htm",
+  "parent_protocol_sha256": "c28839862e87daa85ba4dc5431855aaee13a810db97619a0fd9dd9d8eb70e05b",
+  "inherit": "Both previous A/B binaries, A/B configurations per RINEX header, C/D screen function and scoring gate unchanged. Same previous-day 12Z GFS forecast leads, WRF and DNS setup. Reference never used to gate. Score official coordinates on both edges, new external-day reference on HKNP.",
+  "reference_days": [
+    "2025-06-05",
+    "2025-06-07",
+    "2025-06-09",
+    "2025-06-18",
+    "2025-06-21",
+    "2025-06-23",
+    "2025-07-03",
+    "2025-07-07",
+    "2025-07-12",
+    "2025-07-14",
+    "2025-07-16",
+    "2025-07-26"
+  ],
+  "non_event": "None of the complete GNSS days overlaps a territory-wide rainstorm warning or cyclone signal (HKO June and July 2025). Station-level absence of rainfall not assumed.",
+  "reference": "HKCL held fixed. GPS L1+L2 static full-day. Independent forward and backward filters, select median fixed coordinate in final processed hour each (last/first hour of time respectively), at least 60 fixed epochs each and 90% daily solution coverage; average directions for each day. Primary estimates zenith residuals at both stations; compare identical runs with original hydrostatic model. Equal weight day medians, at least 8 valid days. Report scaled MAD, June/July median difference, leave-one-day-out maximum. Working stability diagnostic requires <=15 mm scaled MAD, <=20 mm monthly difference and <=10 mm leave-one-day-out. Absolute reference not established by repeatability.",
+  "diagnosis": "August 5 common published C/D epochs fixed before inspection; repeat with half SWD, independently check reference-minus-target wet DD sign and ENU projection, log actual restored common fixed GPS-L1 double-difference integer vectors; where possible separate unchanged vs changed integers. Do not use exploratory interventions for July scoring."
+}

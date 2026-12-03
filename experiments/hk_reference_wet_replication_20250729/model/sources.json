@@ -1,0 +1,38 @@
+[
+  {
+    "file": "20250728_gfs.t12z.pgrb2.0p50.f000",
+    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250728/12/atmos/gfs.t12z.pgrb2.0p50.f000",
+    "bytes": 150164494,
+    "sha256": "37eb4f4acbfb21a32a1eb30dae0db4bfaafb6aea37fb6b10aefe3a6c53ee45c8"
+  },
+  {
+    "file": "20250728_gfs.t12z.pgrb2.0p50.f003",
+    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250728/12/atmos/gfs.t12z.pgrb2.0p50.f003",
+    "bytes": 159986078,
+    "sha256": "f7a69bf335b56291c69d55d67c1ec59c4f8fc9904f1996b4835207d599378be1"
+  },
+  {
+    "file": "20250728_gfs.t12z.pgrb2.0p50.f006",
+    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250728/12/atmos/gfs.t12z.pgrb2.0p50.f006",
+    "bytes": 161222561,
+    "sha256": "52e3ccd848d79022019e9f86d0d6bc581007bd4bbcf4f9472a2a278ac066e778"
+  },
+  {
+    "file": "20250728_gfs.t12z.pgrb2.0p50.f009",
+    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250728/12/atmos/gfs.t12z.pgrb2.0p50.f009",
+    "bytes": 160542950,
+    "sha256": "078f4cd646624318bc25d224395a2b5f8bb02c9b3ebead20590fafbe42d000bc"
+  },
+  {
+    "file": "20250728_gfs.t12z.pgrb2.0p50.f012",
+    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250728/12/atmos/gfs.t12z.pgrb2.0p50.f012",
+    "bytes": 159639628,
+    "sha256": "eeacf6093145645b79691e8048fffa686bba8e888d5c74472035b527110fdc79"
+  },
+  {
+    "file": "20250728_gfs.t12z.pgrb2.0p50.f015",
+    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250728/12/atmos/gfs.t12z.pgrb2.0p50.f015",
+    "bytes": 160932141,
+    "sha256": "f4e6304519c4197ab5664fdbad8a053c6b2a95d7519d92e3a1b024da9bb8a50c"
+  }
+]

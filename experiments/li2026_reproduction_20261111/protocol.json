@@ -1,0 +1,22 @@
+{
+  "paper_doi": "10.1016/j.measurement.2026.120838",
+  "scope": "CORE_METHOD_ADAPTED_REPLICATION_ON_REAL_GNSS_RESIDUALS; NOT_EXACT_ORIGINAL_NRTK_REPRODUCTION",
+  "frozen_before_outcomes": true,
+  "date_local": "2026-11-11",
+  "baselines": [["HKQT", "HKSC"], ["HKCL", "HKNP"]],
+  "training_days": ["2026-10-01", "2026-10-02", "2026-10-03"],
+  "holdout_day": "2026-10-04",
+  "formal_project_test_days_untouched": "2026-10-21 through 2026-10-30",
+  "source_interval_seconds": 1,
+  "paper_comparison_interval_seconds": 30,
+  "signal": "GPS C1C/L1C only; initial single-frequency adaptation",
+  "methods": ["M0_uncorrected", "M1_CEEMD_one_ORT", "M2_CEEMD_three_ORT", "M4_CEEMD_MSSA"],
+  "CEEMD": {"antithetic_noise_pairs": 50, "noise_std_relative_to_signal_std": 0.2, "seed": 20261111, "boundary": "remove IMF1, explicitly permitted alternative in paper", "spline": "cubic", "max_sift_iterations": 1000},
+  "MSSA": {"channels": 3, "window": "floor((N+1)/4)", "correlation_rule": "all three pairwise RC Pearson correlations > 0.6", "rank": "full numerical rank, no energy truncation", "channel_centering": "none; input residual gauge retained"},
+  "alignment": {"GPS_repeat_seconds": 86160, "source": "paper 30-second GPS example", "max_LOS_angle_difference_degrees_each_endpoint": 0.25, "gaps": "never bridge", "minimum_contiguous_training_samples": 120, "arc_selection": "all qualifying arcs, determined using availability and geometry only", "heldout_missing": "no correction outside supported training geometry; retain missing coverage"},
+  "residuals": "fixed-position GPS L1 double differences; terminal nominal fixed solutions only; zero-mean SD gauge per epoch",
+  "qualification": "nominal fixed status is not proof of ambiguity correctness; coordinates and residuals are not multipath truth",
+  "evaluation": ["raw held-out SD residual RMSE and standard deviation before/after correction", "pooled support and uncorrected fallback", "equal-history M4 versus M2", "full MSSA reconstruction identity", "paired zero/noise/known-repeat/identical-channel sanity checks"],
+  "claim_limits": ["one exploratory holdout day, not a significance study", "no positioning improvement claim", "no pure tropospheric or multipath truth", "no author-code equivalence", "PCA and ambiguous atmospheric complement omitted"],
+  "result_status": "NOT_RUN"
+}

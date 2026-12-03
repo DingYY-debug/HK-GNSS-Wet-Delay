@@ -1,0 +1,117 @@
+--- a/rinex.c
++++ b/rinex.c
+@@ -346,8 +346,11 @@
+     trace(3,"convcode: ver=%.2f sys=%2d type= %s -> %s\n",ver,sys,str,type);
+ }
+ /* decode RINEX observation data file header ---------------------------------*/
+-static void decode_obsh(FILE *fp, char *buff, double ver, int *tsys,
+-                        char tobs[][MAXOBSTYPE][4], nav_t *nav, sta_t *sta)
++/* Return physical lines consumed, including continuation records. maxlines is
++ * the remaining event block size, or 0 for the initial file header. */
++static int decode_obsh(FILE *fp, char *buff, double ver, int *tsys,
++                        char tobs[][MAXOBSTYPE][4], nav_t *nav, sta_t *sta,
++                       int maxlines)
+ {
+     /* default codes for unknown code */
+     const char frqcodes[]="1256789";
+@@ -361,12 +364,13 @@
+         "  A   A"   /* IRN: L__5___9 */
+     };
+     double del[3];
+-    int i,j,k,n,nt,prn,fcn;
++    int i,j,k,n,nt,prn,fcn,lines=1;
+     const char *p;
+     char *label=buff+60,str[4];
+     
+     trace(4,"decode_obsh: ver=%.2f\n",ver);
+     
++    if (strlen(buff)<60) return lines;
+     if      (strstr(label,"MARKER NAME"         )) {
+         if (sta) setstr(sta->name,buff,60);
+     }
+@@ -410,13 +414,18 @@
+     else if (strstr(label,"SYS / # / OBS TYPES" )) { /* ver.3 */
+         if (!(p=strchr(syscodes,buff[0]))) {
+             trace(2,"invalid system code: sys=%c\n",buff[0]);
+-            return;
++            return lines;
+         }
+         i=(int)(p-syscodes);
+         n=(int)str2num(buff,3,3);
++        if (maxlines>0&&n>13*maxlines) {
++            trace(2,"incomplete observation type header: n=%d lines=%d\n",n,maxlines);
++            return lines;
++        }
+         for (j=nt=0,k=7;j<n;j++,k+=4) {
+             if (k>58) {
+                 if (!fgets(buff,MAXRNXLEN,fp)) break;
++                lines++;
+                 k=7;
+             }
+             if (nt<MAXOBSTYPE-1) setstr(tobs[i][nt++],buff+k,3);
+@@ -439,9 +448,14 @@
+     else if (strstr(label,"WAVELENGTH FACT L1/2")) ; /* opt ver.2 */
+     else if (strstr(label,"# / TYPES OF OBSERV" )) { /* ver.2 */
+         n=(int)str2num(buff,0,6);
++        if (maxlines>0&&n>9*maxlines) {
++            trace(2,"incomplete observation type header: n=%d lines=%d\n",n,maxlines);
++            return lines;
++        }
+         for (i=nt=0,j=10;i<n;i++,j+=6) {
+             if (j>58) {
+                 if (!fgets(buff,MAXRNXLEN,fp)) break;
++                lines++;
+                 j=10;
+             }
+             if (nt>=MAXOBSTYPE-1) continue;
+@@ -456,7 +470,7 @@
+             }
+             nt++;
+         }
+-        *tobs[0][nt]='\0';
++        for (i=0;i<6;i++) *tobs[i][nt]='\0';
+     }
+     else if (strstr(label,"SIGNAL STRENGTH UNIT")) ; /* opt ver.3 */
+     else if (strstr(label,"INTERVAL"            )) ; /* opt */
+@@ -505,6 +519,7 @@
+     else if (strstr(label,"PRN / # OF OBS"      )) { /* opt */
+         /* skip */ ;
+     }
++    return lines;
+ }
+ /* decode RINEX NAV header ---------------------------------------------------*/
+ static void decode_navh(char *buff, nav_t *nav)
+@@ -682,7 +697,7 @@
+             continue;
+         }
+         switch (*type) { /* file type */
+-            case 'O': decode_obsh(fp,buff,*ver,tsys,tobs,nav,sta); break;
++            case 'O': decode_obsh(fp,buff,*ver,tsys,tobs,nav,sta,0); break;
+             case 'N': decode_navh (buff,nav); break;
+             case 'G': decode_gnavh(buff,nav); break;
+             case 'H': decode_hnavh(buff,nav); break;
+@@ -728,13 +743,14 @@
+         }
+     }
+     else { /* ver.3 */
++        if (buff[0]!='>'||strlen(buff)<35) return 0;
+         if ((n=(int)str2num(buff,32,3))<=0) return 0;
+         
+         *flag=(int)str2num(buff,31,1);
+         
+         if (3<=*flag&&*flag<=5) return n;
+         
+-        if (buff[0]!='>'||str2time(buff,1,28,time)) {
++        if (str2time(buff,1,28,time)) {
+             trace(2,"rinex obs invalid epoch: epoch=%29.29s\n",buff);
+             return 0;
+         }
+@@ -1020,7 +1036,7 @@
+         else if (*flag==3||*flag==4) { /* new site or header info follows */
+             
+             /* decode RINEX observation data file header */
+-            decode_obsh(fp,buff,ver,tsys,tobs,NULL,sta);
++            i+=decode_obsh(fp,buff,ver,tsys,tobs,NULL,sta,nsat-i+1)-1;
+         }
+         if (++i>nsat) return n;
+     }

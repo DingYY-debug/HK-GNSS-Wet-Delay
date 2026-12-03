@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/tomojitakasu/RTKLIB.git",
+  "tag": "v2.4.3-b34",
+  "commit": "180043ee24b6d2b168f98b64be15f69d50046b1a",
+  "commit_message": "RTKLIB 2.4.3 b34",
+  "commit_date": "2020-12-29T18:40:40+08:00",
+  "license_file": "LICENSE.txt",
+  "license": "BSD-2-Clause",
+  "license_sha256": "219747832d49ee958457b2934080ab8d94bd9d8e45fcb1c36f89776fd2c5ed8a",
+  "license_blob_sha256": "219747832d49ee958457b2934080ab8d94bd9d8e45fcb1c36f89776fd2c5ed8a",
+  "license_worktree_sha256_windows_crlf": "c8ae2fbe280c14e086af52920797a3d53f42631f41cfe73048fd481e5b05db09",
+  "license_line_endings": "upstream Git blob is LF; Windows checkout may be CRLF",
+  "sparse_paths": [
+    "src/",
+    "app/consapp/",
+    "LICENSE.txt"
+  ],
+  "excluded_by_design": [
+    "test/",
+    "app/winapp/",
+    "app/qtapp/",
+    "binary distributions",
+    "GNSS observation data"
+  ],
+  "source_policy": "scripts/hk_measurement/prepare_kernel.py materializes the pinned sources and applies the patches listed in rtklib_sources.json."
+}

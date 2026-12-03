@@ -1,0 +1,8 @@
+{
+  "dataset_id": "HKNP-HKCL-header-example",
+  "start_gpst": "2026-10-01T00:00:00",
+  "end_gpst_exclusive": "2026-10-02T00:00:00",
+  "interval_s": 1,
+  "base": {"marker":"HKCL","observation":"experiments/hk_full_days_20261116/day01/HKCL.obs"},
+  "rover": {"marker":"HKNP","observation":"experiments/hk_full_days_20261116/day01/HKNP.obs"}
+}
